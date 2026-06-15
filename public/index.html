@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>דשבורד מעקב פגישות</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>📋 דשבורד מעקב פגישות</h1>
+    <nav>
+      <a href="#new-meeting">פגישה חדשה</a>
+      <a href="#reps">נציגים</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>סטטוס כללי</h2>
+    <div class="grid stats" id="stats"></div>
+
+    <div class="grid two-col">
+      <div class="card">
+        <h2>פגישות ומשימות</h2>
+        <div id="meetings-list" class="empty-state">טוען...</div>
+      </div>
+
+      <div>
+        <div class="card" id="new-meeting">
+          <h2>➕ פגישה חדשה</h2>
+          <label>שם הלקוח</label>
+          <input type="text" id="clientName" placeholder="לדוגמה: יוסי כהן">
+
+          <label>כותרת / נושא הפגישה</label>
+          <input type="text" id="title" placeholder="לדוגמה: סיכום פגישת ביטוח פנסיוני">
+
+          <label>תאריך</label>
+          <input type="date" id="date">
+
+          <label>סיכום הפגישה (הדבקה מתמלול / קובץ קול)</label>
+          <textarea id="rawText" placeholder="הדבק כאן את הסיכום או התמלול של הפגישה..."></textarea>
+
+          <button class="secondary" id="extractBtn">🔍 חלץ משימות מהטקסט</button>
+
+          <div id="suggestions" style="margin-top:14px;"></div>
+
+          <button id="saveMeetingBtn">💾 שמור פגישה וצ'קליסט</button>
+        </div>
+
+        <div class="card" id="reps" style="margin-top:16px;">
+          <h2>👥 נציגים מטפלים</h2>
+          <div id="reps-list"></div>
+          <label>הוספת נציג</label>
+          <input type="text" id="repName" placeholder="שם הנציג">
+          <select id="repRole">
+            <option value="מנהל תיקים">מנהל/ת תיקים</option>
+            <option value="שירות לקוחות">שירות לקוחות</option>
+          </select>
+          <button class="secondary" id="addRepBtn">הוסף נציג</button>
+        </div>
+
+        <div class="card" id="rep-load" style="margin-top:16px;">
+          <h2>📊 עומס משימות לפי נציג</h2>
+          <div id="rep-load-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

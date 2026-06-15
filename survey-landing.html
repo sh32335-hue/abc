@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סקר שביעות רצון | סוכנות הביטוח שאול אורי</title>
+<style>
+  :root {
+    --primary: #0b3d62;
+    --accent: #f5a623;
+    --light-bg: #f4f7fa;
+    --text: #2c3e50;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #145a8a);
+    color: #fff;
+    padding: 50px 20px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+  }
+  header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+  .logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .container {
+    max-width: 700px;
+    margin: -30px auto 40px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    padding: 35px;
+  }
+  .intro {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .intro p {
+    color: #555;
+    font-size: 1rem;
+  }
+  form .field {
+    margin-bottom: 22px;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary);
+  }
+  input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd6e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fafcff;
+  }
+  textarea { resize: vertical; min-height: 90px; }
+
+  .rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 10px;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+  .rating input { display: none; }
+  .rating label {
+    color: #d9d9d9;
+    cursor: pointer;
+    transition: color 0.2s;
+    margin: 0;
+  }
+  .rating input:checked ~ label,
+  .rating label:hover,
+  .rating label:hover ~ label {
+    color: var(--accent);
+  }
+
+  .radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .radio-group label, .checkbox-group label {
+    font-weight: normal;
+    background: #f0f4f8;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #e0e6ec;
+    transition: 0.2s;
+  }
+  .radio-group input:checked + span,
+  .checkbox-group input:checked + span {
+    font-weight: bold;
+  }
+  .radio-group label:has(input:checked),
+  .checkbox-group label:has(input:checked) {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  button {
+    width: 100%;
+    padding: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover {
+    background: #e0951a;
+  }
+
+  .thank-you {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .thank-you.show {
+    display: block;
+  }
+  .thank-you h2 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 1.8rem;
+  }
+  .thank-you p {
+    color: #555;
+  }
+  .thank-you .icon {
+    font-size: 4rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.6rem; }
+    .container { padding: 22px; margin: -20px 12px 30px; }
+    .rating { font-size: 1.6rem; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🛡️ סוכנות הביטוח שאול אורי</div>
+  <h1>הדעה שלך חשובה לנו</h1>
+  <p>עזרו לנו לשפר את השירות שלנו דרך מילוי סקר שביעות רצון קצר</p>
+</header>
+
+<div class="container">
+
+  <div id="survey-form">
+    <div class="intro">
+      <p>הסקר אורך כ-2 דקות בלבד, והוא יעזור לנו להעניק לך שירות אישי ומקצועי עוד יותר.</p>
+    </div>
+
+    <form id="satisfactionForm">
+
+      <div class="field">
+        <label for="name">שם מלא</label>
+        <input type="text" id="name" name="name" placeholder="ישראל ישראלי" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">טלפון</label>
+        <input type="tel" id="phone" name="phone" placeholder="050-0000000">
+      </div>
+
+      <div class="field">
+        <label for="email">דוא"ל</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com">
+      </div>
+
+      <div class="field">
+        <label>איזה סוג פוליסה יש לך איתנו?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="policy" value="רכב"><span>רכב</span></label>
+          <label><input type="radio" name="policy" value="דירה"><span>דירה</span></label>
+          <label><input type="radio" name="policy" value="בריאות"><span>בריאות</span></label>
+          <label><input type="radio" name="policy" value="חיים"><span>חיים</span></label>
+          <label><input type="radio" name="policy" value="עסק"><span>עסק</span></label>
+          <label><input type="radio" name="policy" value="אחר"><span>אחר</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>עד כמה אתם מרוצים מהשירות שקיבלתם?</label>
+        <div class="rating">
+          <input type="radio" id="r5" name="overall" value="5"><label for="r5">★</label>
+          <input type="radio" id="r4" name="overall" value="4"><label for="r4">★</label>
+          <input type="radio" id="r3" name="overall" value="3"><label for="r3">★</label>
+          <input type="radio" id="r2" name="overall" value="2"><label for="r2">★</label>
+          <input type="radio" id="r1" name="overall" value="1"><label for="r1">★</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>איך הייתה זמינות הסוכן/ת ויכולת המענה לפניות?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="availability" value="מצוין"><span>מצוין</span></label>
+          <label><input type="radio" name="availability" value="טוב"><span>טוב</span></label>
+          <label><input type="radio" name="availability" value="סביר"><span>סביר</span></label>
+          <label><input type="radio" name="availability" value="לא טוב"><span>לא טוב</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>מה היה הכי טוב בשירות שקיבלת?</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="positives" value="מחיר"><span>מחיר תחרותי</span></label>
+          <label><input type="checkbox" name="positives" value="מקצועיות"><span>מקצועיות</span></label>
+          <label><input type="checkbox" name="positives" value="זמינות"><span>זמינות ותקשורת</span></label>
+          <label><input type="checkbox" name="positives" value="טיפול בתביעות"><span>טיפול בתביעות</span></label>
+          <label><input type="checkbox" name="positives" value="ליווי אישי"><span>ליווי אישי</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>מה ניתן לשפר?</label>
+        <textarea name="improvements" placeholder="נשמח לשמוע הצעות לשיפור..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>האם תהיו מעוניינים שניצור איתכם קשר לבדיקת התאמת פוליסה?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="followup" value="כן"><span>כן, אשמח</span></label>
+          <label><input type="radio" name="followup" value="לא"><span>לא, תודה</span></label>
+        </div>
+      </div>
+
+      <button type="submit">שליחת הסקר</button>
+
+    </form>
+  </div>
+
+  <div id="thankYou" class="thank-you">
+    <div class="icon">✔</div>
+    <h2>תודה רבה על שיתוף הפעולה!</h2>
+    <p>המשוב שלך התקבל בהצלחה ויעזור לנו להמשיך ולהעניק לך את השירות הטוב ביותר.</p>
+    <p>צוות סוכנות הביטוח שאול אורי</p>
+  </div>
+
+</div>
+
+<footer>
+  &copy; <span id="year"></span> סוכנות הביטוח שאול אורי. כל הזכויות שמורות.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('satisfactionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('survey-form').style.display = 'none';
+    document.getElementById('thankYou').classList.add('show');
+  });
+</script>
+
+</body>
+</html>

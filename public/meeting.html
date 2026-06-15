@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>פרטי פגישה - מעקב</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="page-title">📋 פגישה</h1>
+    <nav>
+      <a href="index.html">⬅ חזרה לדשבורד</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2 id="meeting-title"></h2>
+      <div class="muted" id="meeting-meta"></div>
+      <details style="margin-top:10px;">
+        <summary style="cursor:pointer; font-weight:600;">סיכום הפגישה המקורי</summary>
+        <div class="raw-text" id="raw-text"></div>
+      </details>
+    </div>
+
+    <div class="grid stats" id="stats" style="margin-top:16px;"></div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2>✅ צ'קליסט משימות</h2>
+      <div id="tasks-list"></div>
+
+      <div style="margin-top:18px; border-top:1px solid var(--border); padding-top:14px;">
+        <label>הוספת משימה חדשה</label>
+        <input type="text" id="newTaskText" placeholder="תיאור המשימה">
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <select id="newTaskRep" style="flex:1; min-width:160px;"></select>
+          <input type="date" id="newTaskDue" style="flex:1; min-width:140px;">
+          <button id="addTaskBtn">➕ הוסף משימה</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="meeting.js"></script>
+</body>
+</html>
